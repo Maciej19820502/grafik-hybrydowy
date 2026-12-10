@@ -6,7 +6,8 @@ export const CODES = 'ABCDEFGHIJKLMNO'.split('');
 export const employees = (n = 15): Employee[] =>
   CODES.slice(0, n).map((c) => ({ id: `e${c}`, code: c, active: true, hoursPerDay: 8 }));
 
-export function input(over: Partial<PlanInput> & { rules?: Partial<Rules> } = {}): PlanInput {
+export type InputOver = Partial<Omit<PlanInput, "rules">> & { rules?: Partial<Rules> };
+export function input(over: InputOver = {}): PlanInput {
   return {
     year: 2027,
     month: 1,
@@ -17,7 +18,7 @@ export function input(over: Partial<PlanInput> & { rules?: Partial<Rules> } = {}
     pins: over.pins ?? {},
   };
 }
-export const ctxOf = (over: Parameters<typeof input>[0] = {}) => buildContext(input(over));
+export const ctxOf = (over: InputOver = {}) => buildContext(input(over));
 
 let n = 0;
 export const absence = (code: string, from: string, to = from, kind: Absence['kind'] = 'URLOP_WYPOCZYNKOWY'): Absence => ({
