@@ -106,7 +106,7 @@ export const MSG = {
   swapNotWorkday: 'To nie jest dzień roboczy.',
   swapMyPinned: 'Twoja komórka w tym dniu jest przypięta przez administratora. Poproś administratora o zmianę.',
   swapBelowMin: (got: number, week: string, req: number) =>
-    `Po zamianie miałbyś ${dni(got)} w biurze w tygodniu ${week}, a wymagane są ${req}.`,
+    `Po zamianie miałbyś ${dni(got)} w biurze w tygodniu ${week}, a ${req === 1 ? 'wymagany jest 1' : `wymagane są ${req}`}.`,
   swapDuplicate: 'Masz już oczekującą propozycję na ten dzień. Wycofaj ją, zanim wyślesz nową.',
   swapChanged: 'Grafik zmienił się od wysłania propozycji, więc zamiana jest już nieaktualna:',
   swapCancelledAbsence: (emp: string, date: string) =>
@@ -136,6 +136,7 @@ export const UI = {
     save: 'Zapisz',
     cancel: 'Anuluj',
     close: 'Zamknij',
+    closeMsg: 'Zamknij komunikat',
     yes: 'Tak',
     no: 'Nie',
     edit: 'Edytuj',

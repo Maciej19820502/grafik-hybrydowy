@@ -58,7 +58,7 @@ export function App() {
       </header>
       <nav className="tabs no-print" aria-label="Sekcje">
         {views.map((v) => (
-          <button key={v} type="button" className={cls('tab', v === view && 'active')} aria-current={v === view ? 'page' : undefined} onClick={() => st.setView(v)}>
+          <button key={v} type="button" className={cls('tab', v === view && 'active')} aria-current={v === view ? 'page' : undefined} onClick={() => { st.setView(v); st.setFlash(null); }}>
             {UI.nav[v]}
             {v === 'inbox' && unread > 0 && <span className="badge" aria-label={`${unread} nowych`}>{unread}</span>}
             {v === 'swaps' && adminWaiting > 0 && <span className="badge" aria-label={`${adminWaiting} do zatwierdzenia`}>{adminWaiting}</span>}

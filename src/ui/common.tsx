@@ -51,7 +51,7 @@ export function FlashBar({ flash, onClose }: { flash: Flash | null; onClose: () 
   return (
     <div className={`flash flash-${flash.kind}`} role={flash.kind === 'err' ? 'alert' : 'status'} aria-live="polite">
       <span aria-hidden="true">{icon}</span> <span className="flash-text">{flash.text}</span>
-      <button type="button" className="btn btn-small" onClick={onClose} aria-label={UI.common.close}>
+      <button type="button" className="btn btn-small" onClick={onClose} aria-label={UI.common.closeMsg}>
         ×
       </button>
     </div>

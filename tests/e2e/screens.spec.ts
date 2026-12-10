@@ -19,6 +19,12 @@ test('zrzuty ekranu', async ({ page }) => {
   await shot('05-ustawienia');
   await goto(page, 'Nieobecności');
   await shot('06-nieobecnosci');
+  await page.locator('select[name=employee]').selectOption({ label: 'B' });
+  await page.locator('input[name=from]').fill('2027-01-19');
+  await page.locator('input[name=to]').fill('2027-01-19');
+  await page.getByRole('button', { name: 'Dodaj nieobecność' }).click();
+  await shot('06b-naprawa');
+  await page.getByRole('dialog').getByRole('button', { name: 'Zamknij' }).click();
   await goto(page, 'Widok dnia');
   await shot('07-dzien');
   await goto(page, 'Pracownicy i kalendarz');
@@ -27,6 +33,9 @@ test('zrzuty ekranu', async ({ page }) => {
   await shot('09-dane');
   await page.getByTestId('role').selectOption({ label: 'Pracownik A' });
   await shot('10-pracownik');
+  await page.getByRole('button', { name: 'Zaproponuj zamianę' }).first().click();
+  await shot('10b-zamiana-zablokowana');
+  await page.getByRole('dialog').getByRole('button', { name: 'Zamknij' }).click();
   await page.setViewportSize({ width: 390, height: 844 });
   await shot('11-pracownik-telefon');
 });
