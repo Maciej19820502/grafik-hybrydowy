@@ -1,0 +1,4 @@
+# Publikacja na Netlify jako strona statyczna (bez backendu).
+[build]
+  command = "npm run build"
+  publish = "dist"

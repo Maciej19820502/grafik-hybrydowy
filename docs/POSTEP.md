@@ -48,3 +48,23 @@
 - **Działa:** 63 testy: przypadki 8–11, P6 = TAK, P7 = TAK, konflikt przy zmianie grafiku.
 - **Znane problemy:** brak.
 - **Następny krok:** Etap 5, interfejs.
+
+## Etap 5: interfejs (10.12.2026)
+
+- **Zrobione:** `src/ui`: przełącznik ról, siatka miesiąca (sumy, kolumny tygodni, ⚠ przy naruszeniach, edycja
+  i przypinanie komórek), wskaźniki, raport wykonalności z propozycjami („Zastosuj i przelicz”),
+  scenariusz „dokładnie 3” i przywracanie, ustawienia P1–P7 z tabelą D → wymagane, nieobecności z oknem
+  naprawy, historia zamian i zatwierdzanie (P7), kalendarz pracownika, skrzynka propozycji, widok dnia,
+  pracownicy i kalendarz, dane i eksport. Zrzuty ekranu w `docs/zrzuty`, poprawki po przeglądzie.
+- **Działa:** typecheck czysty, build do jednego pliku.
+- **Znane problemy:** brak.
+- **Następny krok:** Etap 6, eksporty i build.
+
+## Etap 6: eksporty, dane demo, build (10.12.2026)
+
+- **Zrobione:** eksport xlsx (arkusze Grafik, Podsumowanie, Parametry, Naruszenia), druk (CSS, A4 poziomo),
+  eksport i import JSON z walidacją, dane demo, „Wyczyść wszystko” z potwierdzeniem, `netlify.toml`.
+  Build: `dist/grafik-hybrydowy.html` (ok. 650 KB, wszystko w środku, bez CDN).
+- **Działa:** 66 testów jednostkowych (w tym odczyt wygenerowanego pliku .xlsx i round-trip JSON).
+- **Znane problemy:** brak.
+- **Następny krok:** Etap 7, E2E i dokumentacja.
