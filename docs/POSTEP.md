@@ -28,3 +28,13 @@
   zestawach nieobecności, P2 i P4 (wykonalny ⇒ 0 naruszeń; niewykonalny ⇒ niedobór wykazany).
 - **Znane problemy:** brak.
 - **Następny krok:** Etap 3, nieobecności i naprawa minimalna.
+
+## Etap 3: nieobecności i naprawa minimalna (10.12.2026)
+
+- **Zrobione:** `absences.ts` (walidacja: zły zakres, poza miesiącem, nakładanie się; weekendy i święta pomijane
+  bez błędu), `repair.ts` (tygodnie dotknięte zmianą, przeliczenie z karą za zmianę, lista zmian
+  NIEOBECNOSC / POWROT / NAPRAWA), `schedule.ts` (status komórki).
+- **Działa:** 56 testów: przypadki 5 i 6, ryzyko (3) (≤ 3 zmiany, tylko w tym samym tygodniu), usunięcie
+  nieobecności, naprawa niemożliwa z raportem.
+- **Znane problemy:** anulowanie zamian przy nowej nieobecności realizuje etap 4.
+- **Następny krok:** Etap 4, zamiany.
