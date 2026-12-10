@@ -68,3 +68,15 @@
 - **Działa:** 66 testów jednostkowych (w tym odczyt wygenerowanego pliku .xlsx i round-trip JSON).
 - **Znane problemy:** brak.
 - **Następny krok:** Etap 7, E2E i dokumentacja.
+
+## Etap 7: E2E, przegląd wizualny, dokumentacja (10.12.2026)
+
+- **Zrobione:** 13 testów E2E (Playwright) uruchamianych w Edge **i** Chrome na `file://` w trybie offline
+  (przypadki 3, 8, 9, 13, 14, 15, nieobecność z naprawą, błędne daty, uszkodzony JSON, druk do PDF),
+  audyt dostępności axe (0 naruszeń WCAG 2.1 A/AA), zrzuty ekranu wszystkich widoków (`docs/zrzuty`)
+  i poprawki po ich obejrzeniu. Dokumentacja: START_TUTAJ.md, REGULY.md, RAPORT_DECYZYJNY.md
+  (+ TABELA_WARIANTOW.md z silnika), ARCHITEKTURA.md, RAPORT_KONCOWY.md.
+- **Działa:** 66 testów jednostkowych, 25 testów E2E (13 w Edge, 12 w Chrome), typecheck, build.
+- **Znane problemy:** nie sprawdzono ręcznie otwarcia pliku .xlsx w samym programie Excel (plik jest odczytywany
+  biblioteką SheetJS w testach). Tygodnie na przełomie miesięcy liczone uproszczenie (D-03).
+- **Następny krok:** decyzje kierownictwa (RAPORT_DECYZYJNY.md, punkt 5), potem roadmapa (backend, logowanie).

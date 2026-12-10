@@ -97,3 +97,38 @@ Format: kontekst, decyzja, alternatywy, konsekwencje.
   Pakiet `xlsx` w rejestrze npm (0.18.5) jest porzucony i ma znane podatności.
 - Vitest 5, fast-check 4, Playwright 1.x z przeglądarką **Microsoft Edge zainstalowaną w systemie**
   (`channel: 'msedge'`), bez pobierania osobnego Chromium.
+
+## D-11. Równomierne rozłożenie osób na dni: węzeł dnia w sieci
+
+- **Kontekst:** Pierwsza wersja modelu miała koszt wypukły tylko per biuro. Silnik dawał dni z 10 i 8 osobami
+  zamiast 9 i 9 (wykrył to test przypadku 2).
+- **Decyzja:** Dodano węzeł „dzień” z kosztem wypukłym za kolejne osoby w biurach danego dnia.
+- **Konsekwencje:** W pełnym tygodniu jest dokładnie 9 osób dziennie (test). Biura A i B różnią się najwyżej o 1 osobę.
+
+## D-12. „Dziś” a zamiany
+
+- **Decyzja:** Zamiany dotyczą dni ≥ dzisiejszej daty komputera. Propozycje na dni minione dostają status
+  „wygasła” przy otwarciu aplikacji. Planowany styczeń 2027 jest w całości w przyszłości, więc wszystkie dni
+  można zamieniać.
+
+## D-13. Zapis nieobecności „bez naprawy”
+
+- **Decyzja:** Administrator może zapisać nieobecność bez zmian w grafiku. Aplikacja usuwa wtedy przydział
+  z dnia nieobecności (nieobecność ma pierwszeństwo, H3 nie może być naruszone). Ewentualne braki obsady
+  pokazuje jako naruszenia H1 z przyciskiem „Przelicz grafik”.
+
+## D-14. Potwierdzenia bez okien przeglądarki
+
+- **Decyzja:** Potwierdzenia („Wyczyść wszystko”, „Wczytaj dane demo”) to okna w aplikacji, a nie `window.confirm`.
+  Są dostępne z klawiatury (Esc zamyka, Tab nie wychodzi poza okno) i testowalne automatycznie.
+
+## D-15. Plik wynikowy w repozytorium
+
+- **Decyzja:** Katalog `dist/` jest w repozytorium, żeby właściciel mógł otworzyć `dist/grafik-hybrydowy.html`
+  bez budowania. `dist/index.html` to ta sama treść, do publikacji na Netlify.
+
+## D-16. Testy E2E w Edge i Chrome zainstalowanych w systemie
+
+- **Decyzja:** Playwright korzysta z przeglądarek zainstalowanych w Windows (`channel: msedge` i `chrome`),
+  w trybie offline, na pliku `file://`. To odpowiada scenariuszowi „dwuklik bez internetu”. Dodatkowo
+  automatyczny audyt dostępności axe-core (WCAG 2.1 A/AA).

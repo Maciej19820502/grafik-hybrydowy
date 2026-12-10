@@ -7,8 +7,11 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   reporter: [['list']],
+  projects: [
+    { name: 'edge', use: { channel: 'msedge' } },
+    { name: 'chrome', use: { channel: 'chrome' }, testIgnore: /screens/ },
+  ],
   use: {
-    channel: 'msedge',
     viewport: { width: 1440, height: 900 },
     locale: 'pl-PL',
     acceptDownloads: true,
