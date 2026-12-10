@@ -38,3 +38,13 @@
   nieobecności, naprawa niemożliwa z raportem.
 - **Znane problemy:** anulowanie zamian przy nowej nieobecności realizuje etap 4.
 - **Następny krok:** Etap 4, zamiany.
+
+## Etap 4: zamiany trybu pracy (10.12.2026)
+
+- **Zrobione:** `swaps.ts`: kandydaci z powodami odmowy, walidacja przed wysłaniem i przed akceptacją
+  (P6, przypięcia, nieobecność, „już w biurze”, duplikaty, dni minione), przepływ
+  OCZEKUJE → (CZEKA_NA_ADMINA) → ZREALIZOWANA / ODRZUCONA / WYCOFANA / KONFLIKT / WYGASLA / ANULOWANA,
+  historia zdarzeń, powiadomienia dla stron.
+- **Działa:** 63 testy: przypadki 8–11, P6 = TAK, P7 = TAK, konflikt przy zmianie grafiku.
+- **Znane problemy:** brak.
+- **Następny krok:** Etap 5, interfejs.
