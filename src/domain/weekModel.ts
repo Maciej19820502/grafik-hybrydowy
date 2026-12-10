@@ -11,7 +11,8 @@ export const COST = {
   SURPLUS: 100_000, // S1: dzień ponad minimum
   FAIR: 1_000, // S3: kolejne nadwyżki tej samej osoby w miesiącu
   WEEK_LOAD: 100, // naprawa: preferuj osoby z najmniejszą liczbą dni w biurze w tygodniu
-  SPREAD: 50, // S2 + równomierne rozłożenie na dni: koszt k-tej osoby w biurze danego dnia
+  DAY_SPREAD: 60, // równomierne rozłożenie na dni: koszt k-tej osoby w biurach danego dnia (wypukły)
+  SPREAD: 50, // S2: koszt k-tej osoby w danym biurze danego dnia (wypukły → równowaga A/B)
   HOME: 30, // S4: praca poza biurem „macierzystym”
   ROTATION: 25, // S5: ten sam dzień tygodnia co w poprzednim tygodniu
   RANDOM: 20, // S5: losowe zróżnicowanie (ziarno)
@@ -90,7 +91,11 @@ export function solveWeek(ctx: PlanContext, week: WeekInfo, opt: WeekSolveOption
   const empNode = new Map<string, number>();
   for (const e of emps) empNode.set(e.id, n++);
   const officeNode = new Map<string, number>(); // `${d}|${X}`
-  for (const d of days) for (const o of OFFICES) officeNode.set(`${d}|${o}`, n++);
+  const dayNode = new Map<ISODate, number>();
+  for (const d of days) {
+    dayNode.set(d, n++);
+    for (const o of OFFICES) officeNode.set(`${d}|${o}`, n++);
+  }
   const cells: { e: string; d: ISODate; node: number }[] = [];
   for (const e of emps)
     for (const d of days)
@@ -140,9 +145,11 @@ export function solveWeek(ctx: PlanContext, week: WeekInfo, opt: WeekSolveOption
     }
   }
 
-  // biuro w dniu d → ujście
+  // biuro w dniu d → dzień d → ujście
   for (const d of days) {
     const freeAvail = cells.filter((c) => c.d === d).length;
+    const pinnedDay = (pinOffice.get(`${d}|A`) ?? 0) + (pinOffice.get(`${d}|B`) ?? 0);
+    for (let k = 1; k <= freeAvail; k++) g.addEdge(dayNode.get(d)!, T, 1, COST.DAY_SPREAD * (pinnedDay + k));
     for (const o of OFFICES) {
       const p = pinOffice.get(`${d}|${o}`) ?? 0;
       const v = officeNode.get(`${d}|${o}`)!;
@@ -150,9 +157,10 @@ export function solveWeek(ctx: PlanContext, week: WeekInfo, opt: WeekSolveOption
       const room = cap(rules.maxStaff[o]) - p - need;
       if (room < 0 && p > 0 && p > cap(rules.maxStaff[o]))
         pinConflicts.push({ date: d, office: o, kind: 'OVER_CAPACITY' });
-      officeMandatory.push({ d, o, edge: g.addEdge(v, T, need, -COST.BIG), need, pinnedCount: p });
+      const dn = dayNode.get(d)!;
+      officeMandatory.push({ d, o, edge: g.addEdge(v, dn, need, -COST.BIG), need, pinnedCount: p });
       const optional = Math.min(Math.max(0, room), freeAvail);
-      for (let k = 1; k <= optional; k++) g.addEdge(v, T, 1, COST.SPREAD * (p + need + k));
+      for (let k = 1; k <= optional; k++) g.addEdge(v, dn, 1, COST.SPREAD * (p + need + k));
     }
   }
 

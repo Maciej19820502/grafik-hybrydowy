@@ -18,3 +18,13 @@
   z BILANS_STYCZEN_2027.md).
 - **Znane problemy:** brak.
 - **Następny krok:** Etap 2, testy generatora (determinizm, przypięcia, fast-check).
+
+## Etap 2: generator (10.12.2026)
+
+- **Zrobione:** generator miesięczny tydzień po tygodniu (`generator.ts`), ziarno wariantu, przypięcia,
+  tryb „najlepszy możliwy” (gdy niewykonalne). Do modelu dodano węzeł dnia z wypukłym kosztem, żeby obsada
+  rozkładała się równo na dni (9 osób dziennie w pełnym tygodniu).
+- **Działa:** 50 testów: przypadki 2, 12, 13, kryteria S2–S5, test właściwości fast-check na 200 losowych
+  zestawach nieobecności, P2 i P4 (wykonalny ⇒ 0 naruszeń; niewykonalny ⇒ niedobór wykazany).
+- **Znane problemy:** brak.
+- **Następny krok:** Etap 3, nieobecności i naprawa minimalna.
